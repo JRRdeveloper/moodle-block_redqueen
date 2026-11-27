@@ -1,0 +1,98 @@
+/* Contenedor principal de la Reina Roja */
+.block_redqueen .card-body {
+    background-color: #0a0a0c !important;
+    border: 1px solid #b30000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.35);
+    color: #ff3333;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.block_redqueen .card-title {
+    color: #ff1a1a !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-shadow: 0 0 8px rgba(255, 26, 26, 0.8);
+}
+
+/* ==========================================================================
+   Controles de edición del bloque (Cruz de mover y menú de tres puntos)
+   ========================================================================== */
+
+/* Forzamos el color rojo permanente en los enlaces, botones e iconos FontAwesome */
+.block_redqueen .block-controls a,
+.block_redqueen .block-controls .btn-icon,
+.block_redqueen .block-controls .dropdown-toggle,
+.block_redqueen .block-controls .icon {
+    color: #ff1a1a !important;
+    opacity: 1 !important;
+    transition: all 0.2s ease-in-out;
+}
+
+/* Evitamos el fondo blanco brillante de Boost al pasar el ratón (hover/focus) */
+.block_redqueen .block-controls a:hover,
+.block_redqueen .block-controls .btn-icon:hover,
+.block_redqueen .block-controls .dropdown-toggle:hover,
+.block_redqueen .block-controls .btn-icon:focus {
+    background-color: rgba(255, 26, 26, 0.2) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(255, 26, 26, 0.7);
+}
+
+/* ==========================================================================
+   Interior holográfico de la Reina Roja
+   ========================================================================== */
+
+.redqueen-hologram-container {
+    background: repeating-linear-gradient(
+        0deg,
+        rgba(20, 0, 0, 0.9),
+        rgba(20, 0, 0, 0.9) 2px,
+        rgba(45, 0, 0, 0.95) 2px,
+        rgba(45, 0, 0, 0.95) 4px
+    );
+    border: 1px solid #ff1a1a;
+    border-radius: 4px;
+    padding: 15px;
+    text-align: center;
+    position: relative;
+}
+
+/* El núcleo holográfico pulsante */
+.redqueen-core-eye {
+    width: 36px;
+    height: 36px;
+    margin: 0 auto 12px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 10%, #ff1a1a 45%, #4d0000 80%);
+    box-shadow: 0 0 15px #ff1a1a, 0 0 30px #b30000;
+    animation: redqueen-pulse 2s infinite alternate;
+}
+
+.redqueen-status-bar {
+    font-size: 0.75rem;
+    letter-spacing: 1.5px;
+    color: #ff8080;
+    border-bottom: 1px solid #800000;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.redqueen-message {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #ffffff;
+    text-shadow: 0 0 6px #ff1a1a;
+    margin: 0;
+}
+
+@keyframes redqueen-pulse {
+    0% {
+        transform: scale(0.95);
+        box-shadow: 0 0 10px #ff1a1a;
+    }
+    100% {
+        transform: scale(1.08);
+        box-shadow: 0 0 22px #ff1a1a, 0 0 35px #ff0000;
+    }
+}

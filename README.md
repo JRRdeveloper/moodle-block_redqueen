@@ -2,7 +2,7 @@
 
 Personalized Block for Moodle 5.x based on appearance of Red Queen from Resident Evil. It´s important to say that this block is not an AI, it´s just a decoration for our Moodle course.
 
-This block takes name and surname of user who is logged in and it shows it inside de block as you can see on the image where the block is located to right side of our Moodle:
+This block takes name and surname of user who is logged in and it shows it inside de block and you can see on the image where the block is located to right side of our Moodle:
 
 <img width="350" height="300" alt="imagen" src="https://github.com/user-attachments/assets/34c95f9c-d02c-4a63-b019-9ba7cf2c9078" />
 

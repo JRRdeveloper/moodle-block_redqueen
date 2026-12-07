@@ -29,3 +29,4 @@ $string['redqueen:addinstance'] = 'Add a new Red Queen block';
 $string['redqueen:myaddinstance'] = 'Add a new Red Queen block to the My Moodle page';
 $string['welcomemessage'] = 'Welcome to Umbrella, {$a}. You are all going to fail down here.';
 $string['systemstatus'] = 'HIVE STATUS: CONTAINMENT ACTIVE';
+$string['studentcoursesheader'] = 'ASSIGNED SUBJECT SECTORS:';

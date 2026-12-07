@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'block_redqueen'; // Nombre oficial: tipo_nombre.
-$plugin->version   = 2026112200;       // Formato YYYYMMDDXX.
+$plugin->version   = 2026120700;       // Formato YYYYMMDDXX.
 $plugin->requires  = 2024100700;       // Versión mínima de Moodle requerida.
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '1.0.0';
+$plugin->release   = '1.1.0';

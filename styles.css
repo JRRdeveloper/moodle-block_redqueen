@@ -86,6 +86,49 @@
     margin: 0;
 }
 
+/* ==========================================================================
+   Listado de cursos asignados (Solo visible para rol estudiante)
+   ========================================================================== */
+
+   .redqueen-courses-section {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed #800000;
+    text-align: left;
+}
+
+.redqueen-courses-title {
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: #ff6666;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.redqueen-courses-list {
+    list-style-type: square;
+    padding-left: 18px;
+    margin: 0;
+    color: #ff1a1a;
+}
+
+.redqueen-courses-list li {
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+}
+
+.redqueen-course-link {
+    color: #ffcccc !important;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.redqueen-course-link:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 8px #ff1a1a;
+    text-decoration: underline;
+}
+
 @keyframes redqueen-pulse {
     0% {
         transform: scale(0.95);

@@ -29,3 +29,4 @@ $string['redqueen:addinstance'] = 'Añadir un nuevo bloque de la Reina Roja';
 $string['redqueen:myaddinstance'] = 'Añadir un nuevo bloque de la Reina Roja al Área personal';
 $string['welcomemessage'] = 'Bienvenido a Umbrella, {$a}. Todos suspenderéis aquí abajo.';
 $string['systemstatus'] = 'ESTADO DE LA COLMENA: CONTENCIÓN ACTIVA';
+$string['studentcoursesheader'] = 'SECTORES ASIGNADOS AL SUJETO:';

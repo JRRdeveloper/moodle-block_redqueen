@@ -8,6 +8,7 @@ This block takes name and surname of user who is logged in and it shows it insid
 
 To users with student role, the plugin detects courses where they are in and it shows above the principal message of Red Queen.
 <img width="375" height="462" alt="imagen" src="https://github.com/user-attachments/assets/648b4c1a-c34c-461d-8aa0-ca70dec64aa9" />
+
 And also the displayed courses are linked to their own URL site, so the student can pulse over them for moving around among their own courses.
 
 ## Installation

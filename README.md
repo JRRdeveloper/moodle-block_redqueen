@@ -43,11 +43,11 @@ Administrators can control where the block is displayed automatically without ed
    git clone [https://github.com/JRRdeveloper/moodle-block_redqueen.git](https://github.com/JRRdeveloper/moodle-block_redqueen.git) redqueen
    
 2. Set standard Moodle permissions (755 for directories, 644 for files):
-  ```bash
-  find redqueen -type d -exec chmod 755 {} \;
-  find redqueen -type f -exec chmod 644 {} \;
+   ```bash
+   find redqueen -type d -exec chmod 755 {} \;
+   find redqueen -type f -exec chmod 644 {} \;
 
 3. Run the Moodle CLI upgrade script from your Moodle root directory:
- ```bash
- cd /path/to/moodle
- php admin/cli/upgrade.php --non-interactive
+   ```bash
+   cd /path/to/moodle
+   php admin/cli/upgrade.php --non-interactive

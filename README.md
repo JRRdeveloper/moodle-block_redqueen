@@ -20,7 +20,6 @@ Inside a course, the block adapts dynamically according to the user's role:
 * **Teacher / Manager / Admin View:**
   * **Online students counter:** displays how many enrolled students have accessed the course in the last **5 minutes** (`mdl_user_lastaccess`).
   * **General course progress bar:** displays the arithmetic average completion percentage across all enrolled students.
-  * The *Assigned Sectors* course list is hidden for non-student roles.
 
 
 ### 3. Global Administration Settings (`settings.php`)
@@ -42,12 +41,13 @@ Administrators can control where the block is displayed automatically without ed
    ```bash
    cd /path/to/moodle/public/blocks
    git clone [https://github.com/JRRdeveloper/moodle-block_redqueen.git](https://github.com/JRRdeveloper/moodle-block_redqueen.git) redqueen
+   
 2. Set standard Moodle permissions (755 for directories, 644 for files):
   ```bash
   find redqueen -type d -exec chmod 755 {} \;
   find redqueen -type f -exec chmod 644 {} \;
 
 3. Run the Moodle CLI upgrade script from your Moodle root directory:
-  ```bash
-  cd /path/to/moodle
-  php admin/cli/upgrade.php --non-interactive
+ ```bash
+ cd /path/to/moodle
+ php admin/cli/upgrade.php --non-interactive

@@ -18,134 +18,211 @@
  * Main block class for block_redqueen.
  *
  * @package    block_redqueen
- * @copyright  2026 José Ramón Ramiro
+ * @copyright  2026 Umbrella Corporation IT
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
- defined('MOODLE_INTERNAL') || die();
+defined('MOODLE_INTERNAL') || die();
 
- /**
-  * Red Queen block definition.
-  */
- class block_redqueen extends block_base {
- 
-     /**
-      * Initializes the block title.
-      *
-      * @return void
-      */
-     public function init(): void {
-         $this->title = get_string('pluginname', 'block_redqueen');
-     }
- 
-     /**
-      * Defines where this block can be added.
-      *
-      * @return array
-      */
-     public function applicable_formats(): array {
-         return [
-             'all' => true,
-         ];
-     }
- 
-     /**
-      * Retrieves the courses where the given user holds the 'student' role.
-      *
-      * @param int $userid The ID of the user to check.
-      * @return array List of course objects where the user is a student.
-      */
-     protected function get_student_courses(int $userid): array {
-         // Obtenemos todos los cursos en los que el usuario tiene matrícula activa ($onlyactive = true).
-         $enrolledcourses = enrol_get_users_courses($userid, true, 'id, fullname, shortname, visible');
-         $studentcourses = [];
- 
-         foreach ($enrolledcourses as $course) {
-             // Obtenemos el contexto específico de este curso.
-             $coursecontext = context_course::instance($course->id);
- 
-             // Consultamos los roles asignados al usuario en este contexto (sin herencia de categoría).
-             $roles = get_user_roles($coursecontext, $userid, false);
- 
-             foreach ($roles as $role) {
-                 if ($role->shortname === 'student') {
-                     $studentcourses[$course->id] = $course;
-                     break; // Ya confirmamos que es estudiante en este curso, pasamos al siguiente.
-                 }
-             }
-         }
- 
-         return $studentcourses;
-     }
- 
-     /**
-      * Generates the block content.
-      *
-      * @return stdClass
-      */
-     public function get_content(): stdClass {
-         global $USER;
- 
-         if ($this->content !== null) {
-             return $this->content;
-         }
- 
-         $this->content = new stdClass();
-         $this->content->footer = '';
- 
-         // 1. Nombre y apellido del usuario (fullname() devuelve ambos según formato del sitio).
-         $username = fullname($USER);
-         $status = get_string('systemstatus', 'block_redqueen');
-         $message = get_string('welcomemessage', 'block_redqueen', s($username));
- 
-         $html = html_writer::start_div('redqueen-hologram-container');
-         $html .= html_writer::div('', 'redqueen-core-eye');
-         $html .= html_writer::div($status, 'redqueen-status-bar');
-         $html .= html_writer::tag('p', $message, ['class' => 'redqueen-message']);
- 
-         // 2. Comprobamos si el usuario es estudiante en algún curso y construimos el listado.
-         if (isloggedin() && !isguestuser()) {
-             $studentcourses = $this->get_student_courses((int)$USER->id);
- 
-             if (!empty($studentcourses)) {
-                 $html .= html_writer::start_div('redqueen-courses-section');
-                 $html .= html_writer::div(
-                     get_string('studentcoursesheader', 'block_redqueen'),
-                     'redqueen-courses-title'
-                 );
- 
-                 $items = [];
-                 foreach ($studentcourses as $course) {
-                     // format_string() aplica filtros de idioma y seguridad al nombre del curso.
-                     $coursename = format_string($course->fullname);
-                     $courseurl = new moodle_url('/course/view.php', ['id' => $course->id]);
-                     $items[] = html_writer::link($courseurl, $coursename, ['class' => 'redqueen-course-link']);
-                 }
- 
-                 // html_writer::alist() genera una etiqueta <ul> limpia con sus <li>.
-                 $html .= html_writer::alist($items, ['class' => 'redqueen-courses-list']);
-                 $html .= html_writer::end_div();
-             }
-         }
- 
-         $html .= html_writer::end_div();
- 
-         $this->content->text = $html;
- 
-         // Despliegue automático del cajón derecho de Boost / Boost Union.
-         $js = "
-             require(['theme_boost/drawers'], function(Drawers) {
-                 var blockDrawer = document.getElementById('theme_boost-drawers-blocks');
-                 if (blockDrawer && !blockDrawer.classList.contains('show')) {
-                     var drawerInstance = Drawers.getDrawerInstanceForNode(blockDrawer);
-                     if (drawerInstance) {
-                         drawerInstance.openDrawer();
-                     }
-                 }
-             });
-         ";
-         $this->page->requires->js_amd_inline($js);
- 
-         return $this->content;
-     }
- }
+class block_redqueen extends block_base {
+
+    /**
+     * Inicializa el título del bloque.
+     */
+    public function init(): void {
+        $this->title = get_string('pluginname', 'block_redqueen');
+    }
+
+    /**
+     * Habilita la configuración global en Administración del sitio > Extensiones > Bloques.
+     */
+    public function has_config(): bool {
+        return true;
+    }
+
+    /**
+     * Genera el contenido HTML del bloque.
+     */
+    public function get_content(): stdClass {
+        global $USER, $DB, $OUTPUT;
+
+        if ($this->content !== null) {
+            return $this->content;
+        }
+
+        $this->content = new stdClass();
+        $this->content->text = '';
+        $this->content->footer = '';
+
+        $course = $this->page->course;
+        $incourse = (!empty($course->id) && (int)$course->id !== SITEID);
+
+        // 1. Filtro de categorías configuradas en settings.php.
+        if ($incourse) {
+            $allowedraw = get_config('block_redqueen', 'allowed_categories');
+            if (!empty($allowedraw)) {
+                $allowedcategories = explode(',', $allowedraw);
+                if (!in_array((string)$course->category, $allowedcategories, true)) {
+                    return $this->content;
+                }
+            }
+        }
+
+        // Inicio del contenedor holográfico de la Reina Roja.
+        $html = html_writer::start_div('redqueen-hologram-container');
+        $html .= html_writer::div('', 'redqueen-eye');
+        //Imagen holográfica de la Reina Roja obtenida desde /pix/reinaroja.png.
+        $imgurl = $OUTPUT->image_url('reinaroja', 'block_redqueen');
+        $html .= html_writer::div(
+            html_writer::empty_tag('img', [
+                'src'   => $imgurl,
+                'alt'   => get_string('pluginname', 'block_redqueen'),
+                'class' => 'redqueen-avatar-img',
+            ]),
+            'redqueen-avatar-wrapper'
+        );
+        $html .= html_writer::tag('div', get_string('status_label', 'block_redqueen'), ['class' => 'redqueen-status']);
+
+        // Saludo personalizado.
+        $fullname = fullname($USER);
+        $html .= html_writer::tag(
+            'p',
+            get_string('welcome_msg', 'block_redqueen', $fullname),
+            ['class' => 'redqueen-message']
+        );
+
+        // 2. Telemetría dentro de un curso real.
+        if ($incourse) {
+            $context = context_course::instance($course->id);
+            $studentrole = $DB->get_record('role', ['shortname' => 'student']);
+            $students = $studentrole ? get_role_users($studentrole->id, $context) : [];
+
+            // Calculamos la media aritmética de progreso de todos los estudiantes del curso.
+            $totalprogress = 0.0;
+            $studentcount = count($students);
+            $studentids = [];
+
+            foreach ($students as $student) {
+                $studentids[] = (int)$student->id;
+                $raw = \core_completion\progress::get_course_progress_percentage($course, $student->id);
+                $totalprogress += ($raw !== null) ? (float)$raw : 0.0;
+            }
+
+            $avgprogress = ($studentcount > 0) ? round($totalprogress / $studentcount, 1) : 0.0;
+
+            // Determinamos si el usuario actual es estudiante en este curso.
+            $userroles = get_user_roles($context, $USER->id, false);
+            $isstudent = false;
+            foreach ($userroles as $role) {
+                if ($role->shortname === 'student') {
+                    $isstudent = true;
+                    break;
+                }
+            }
+
+            // Bloque visual de telemetría.
+            $html .= html_writer::start_div('redqueen-telemetry-box');
+            $html .= html_writer::tag('div', get_string('progress_title', 'block_redqueen'), ['class' => 'redqueen-telemetry-title']);
+
+            if ($isstudent) {
+                // VISTA ALUMNO: Su progreso + media del resto de estudiantes.
+                $myraw = \core_completion\progress::get_course_progress_percentage($course, $USER->id);
+                $myprogress = ($myraw !== null) ? round((float)$myraw, 1) : 0.0;
+
+                $html .= $this->render_progress_bar(get_string('my_progress', 'block_redqueen'), $myprogress, 'is-personal');
+                $html .= $this->render_progress_bar(get_string('class_avg_progress', 'block_redqueen'), $avgprogress, 'is-average');
+            } else {
+                // VISTA DOCENTE / ADMIN / OTROS: Alumnos conectados ahora + media general.
+                $onlinecount = 0;
+                if (!empty($studentids)) {
+                    $threshold = time() - 300; // Últimos 5 minutos (300 segundos).
+                    list($insql, $inparams) = $DB->get_in_or_equal($studentids, SQL_PARAMS_NAMED, 'uid');
+                    $sql = "SELECT COUNT(userid)
+                              FROM {user_lastaccess}
+                             WHERE courseid = :courseid
+                               AND timeaccess >= :threshold
+                               AND userid $insql";
+                    $params = array_merge(['courseid' => $course->id, 'threshold' => $threshold], $inparams);
+                    $onlinecount = (int)$DB->count_records_sql($sql, $params);
+                }
+
+                $html .= html_writer::div(
+                    html_writer::tag('span', get_string('online_students', 'block_redqueen') . ': ', ['class' => 'redqueen-online-label']) .
+                    html_writer::tag('span', (string)$onlinecount, ['class' => 'redqueen-online-count']),
+                    'redqueen-online-stat'
+                );
+
+                $html .= $this->render_progress_bar(get_string('class_avg_progress', 'block_redqueen'), $avgprogress, 'is-average');
+            }
+
+            $html .= html_writer::end_div();
+        }
+
+        // 3. Listado de sectores asignados: EXCLUSIVO para estudiantes y solo cursos VISIBLES.
+        $allcourses = enrol_get_users_courses($USER->id, true, 'id, fullname, shortname, visible');
+        $studentcourses = [];
+
+        foreach ($allcourses as $c) {
+            // Si el curso está oculto, lo ignoramos por completo.
+            if (empty($c->visible)) {
+                continue;
+            }
+
+            // Comprobamos los roles del usuario en el contexto de ESTE curso.
+            $ccontext = context_course::instance($c->id);
+            $roles = get_user_roles($ccontext, $USER->id, false);
+
+            foreach ($roles as $role) {
+                if ($role->shortname === 'student') {
+                    $studentcourses[] = $c;
+                    break;
+                }
+            }
+        }
+
+        // Si el usuario tiene al menos un curso visible como estudiante, mostramos la sección.
+        // Para docentes/admins/otros roles sin cursos de alumno, $studentcourses estará vacío y no se muestra nada.
+        if (!empty($studentcourses)) {
+            $html .= html_writer::start_div('redqueen-courses-section');
+            $html .= html_writer::tag('div', get_string('assigned_sectors', 'block_redqueen'), ['class' => 'redqueen-courses-title']);
+            $html .= html_writer::start_tag('ul', ['class' => 'redqueen-courses-list']);
+            foreach ($studentcourses as $c) {
+                $courseurl = new moodle_url('/course/view.php', ['id' => $c->id]);
+                $html .= html_writer::tag(
+                    'li',
+                    html_writer::link($courseurl, format_string($c->fullname), ['class' => 'redqueen-course-link'])
+                );
+            }
+            $html .= html_writer::end_tag('ul');
+            $html .= html_writer::end_div();
+        } 
+        
+        $html .= html_writer::end_div(); // Cierre de .redqueen-hologram-container.
+        $this->content->text = $html;
+        return $this->content;
+    }
+
+    /**
+     * Construye el HTML de una barra de progreso holográfica.
+     *
+     * @param string $label Etiqueta superior de la barra.
+     * @param float $percentage Porcentaje (0 a 100).
+     * @param string $modifier Clase CSS modificadora ('is-personal' o 'is-average').
+     * @return string HTML renderizado.
+     */
+    private function render_progress_bar(string $label, float $percentage, string $modifier): string {
+        $safepercent = max(0, min(100, $percentage));
+        $out = html_writer::start_div('redqueen-prog-item');
+        $out .= html_writer::div(
+            html_writer::tag('span', $label) .
+            html_writer::tag('span', $safepercent . '%', ['class' => 'redqueen-prog-value']),
+            'redqueen-prog-header'
+        );
+        $out .= html_writer::div(
+            html_writer::div('', 'redqueen-prog-fill ' . $modifier, ['style' => "width: {$safepercent}%;"]),
+            'redqueen-prog-track'
+        );
+        $out .= html_writer::end_div();
+        return $out;
+    }
+}

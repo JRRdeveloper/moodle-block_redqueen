@@ -139,3 +139,175 @@
         box-shadow: 0 0 22px #ff1a1a, 0 0 35px #ff0000;
     }
 }
+.redqueen-report-btn-wrapper {
+    margin-top: 14px;
+    text-align: center;
+}
+
+.redqueen-report-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 8px 10px;
+    background-color: rgba(255, 26, 26, 0.2);
+    border: 1px solid #ff1a1a;
+    color: #ffffff !important;
+    font-size: 0.75rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-decoration: none !important;
+    border-radius: 3px;
+    box-shadow: 0 0 8px rgba(255, 26, 26, 0.4);
+    transition: all 0.2s ease;
+}
+
+.redqueen-report-btn:hover {
+    background-color: #ff1a1a;
+    color: #000000 !important;
+    box-shadow: 0 0 15px #ff1a1a;
+}
+
+/* Telemetría de progreso y usuarios conectados */
+.redqueen-telemetry-box {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(255, 26, 26, 0.5);
+    text-align: left;
+}
+
+.redqueen-telemetry-title {
+    color: #ff4d4d !important;
+    font-size: 0.72rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+.redqueen-online-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 26, 26, 0.12);
+    border: 1px solid #990000;
+    border-radius: 3px;
+    padding: 5px 8px;
+    margin-bottom: 10px;
+    font-size: 0.75rem;
+}
+
+.redqueen-online-label {
+    color: #ffcccc !important;
+}
+
+.redqueen-online-count {
+    color: #00e676 !important;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-shadow: 0 0 6px rgba(0, 230, 118, 0.7);
+}
+
+.redqueen-prog-item {
+    margin-bottom: 10px;
+}
+
+.redqueen-prog-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.73rem;
+    color: #f0f0f0 !important;
+    margin-bottom: 3px;
+}
+
+.redqueen-prog-value {
+    color: #ffffff !important;
+    font-weight: bold;
+}
+
+.redqueen-prog-track {
+    width: 100%;
+    height: 8px;
+    background-color: #240000;
+    border: 1px solid #800000;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.redqueen-prog-fill {
+    height: 100%;
+    transition: width 0.4s ease;
+}
+
+.redqueen-prog-fill.is-personal {
+    background-color: #ff1a1a;
+    box-shadow: 0 0 6px #ff1a1a;
+}
+
+.redqueen-prog-fill.is-average {
+    background-color: #ff9900;
+    box-shadow: 0 0 6px #ff9900;
+}
+
+/* Ojo / punto rojo de vigilancia de la Reina Roja */
+.redqueen-eye {
+    width: 28px;
+    height: 28px;
+    margin: 0 auto 12px auto;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 10%, #ff1a1a 45%, #4d0000 80%);
+    box-shadow: 0 0 14px #ff1a1a, 0 0 28px rgba(179, 0, 0, 0.85);
+    display: block !important;
+    animation: redqueen-eye-pulse 2s infinite alternate;
+}
+
+@keyframes redqueen-eye-pulse {
+    0% {
+        transform: scale(0.92);
+        box-shadow: 0 0 10px #ff1a1a, 0 0 20px rgba(179, 0, 0, 0.7);
+    }
+    100% {
+        transform: scale(1.08);
+        box-shadow: 0 0 18px #ff1a1a, 0 0 34px #ff0000;
+    }
+}
+
+/* Jaula de contención: nada puede salirse del borde rojo */
+.redqueen-hologram-container {
+    position: relative !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+}
+
+/* Aseguramos que todos los textos y barras queden SIEMPRE por encima de la imagen */
+.redqueen-hologram-container > *:not(.redqueen-avatar-wrapper) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Imagen de la Reina Roja contenida dentro de la línea roja y semitransparente */
+.redqueen-avatar-wrapper {
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1;
+    pointer-events: none; /* Permite hacer clic en enlaces y cursos a través de ella */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.redqueen-avatar-img,
+.redqueen-hologram-container img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center top !important;
+    opacity: 0.28 !important; /* Transparencia holográfica para leer todos los datos */
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: block !important;
+}
